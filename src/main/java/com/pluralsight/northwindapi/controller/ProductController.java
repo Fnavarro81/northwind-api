@@ -28,9 +28,9 @@ public class ProductController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Product> getProductById(@PathVariable Integer id){
+    public ResponseEntity<Product> getProductById(@PathVariable Integer id) {
         Optional<Product> product = productRepository.findById(id);
-        if (product.isPresent()){
+        if (product.isPresent()) {
             return ResponseEntity.ok(product.get());
         }
         return ResponseEntity.notFound().build();
