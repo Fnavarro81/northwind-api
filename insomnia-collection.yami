@@ -1,0 +1,206 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: Northwind API
+meta:
+  id: wrk_773545a89fcf4c038127fdef2f6a5923
+  created: 1797347665315
+  modified: 1797347665315
+  description: ""
+collection:
+  - name: Products
+    meta:
+      id: fld_26e788fd03464d7b9fd6f3dc558b0e69
+      created: 1797354217251
+      modified: 1797354217251
+      sortKey: -1797354217251
+      description: ""
+    children:
+      - url: http://localhost:8080/api/products
+        name: All Products
+        meta:
+          id: req_b888f2022daf426db6c6934fe52d7d31
+          created: 1797348092873
+          modified: 1797354219756
+          isPrivate: false
+          description: ""
+          sortKey: -1797354219701
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/products/2
+        name: One Product
+        meta:
+          id: req_4b2ab8c3290340dc98e337074a5fe0d6
+          created: 1797348346603
+          modified: 1797354221898
+          isPrivate: false
+          description: ""
+          sortKey: -1797354219601
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/products/99
+        name: One Product "404"
+        meta:
+          id: req_9348a03fd80f469a8b37bea1fb4b7c24
+          created: 1797348374480
+          modified: 1797354223614
+          isPrivate: false
+          description: ""
+          sortKey: -1797354219651
+        method: GET
+        body:
+          mimeType: application/json
+          text: '{ "productName": "Mishi Kobe Niku", "unitPrice": 97.00 }'
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/products
+        name: New Product
+        meta:
+          id: req_a57c3003bd1243689c9e9ea79e4b6066
+          created: 1797348458108
+          modified: 1797354224825
+          isPrivate: false
+          description: ""
+          sortKey: -1797354219501
+        method: POST
+        body:
+          mimeType: application/json
+          text: '{ "productName": "Mishi Kobe Niku", "unitPrice": 97.00 }'
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Suppliers
+    meta:
+      id: fld_f622fea88dd44b2e98dc21b580882b9f
+      created: 1797354240500
+      modified: 1797354240500
+      sortKey: -1797354217201
+      description: ""
+    children:
+      - url: http://localhost:8080/api/suppliers/2
+        name: One Product
+        meta:
+          id: req_542daa8da6654fe98e06363c0904fb6f
+          created: 1797354240500
+          modified: 1797366386891
+          isPrivate: false
+          description: ""
+          sortKey: -1797354219601
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/suppliers
+        name: All Products
+        meta:
+          id: req_7b5272866e1a4afd87161fde974dd19d
+          created: 1797354240500
+          modified: 1797366357525
+          isPrivate: false
+          description: ""
+          sortKey: -1797354219701
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/suppliers
+        name: New Product
+        meta:
+          id: req_a4a0c7138cac438db28a676fece5fc99
+          created: 1797354240500
+          modified: 1797366414048
+          isPrivate: false
+          description: ""
+          sortKey: -1797354219501
+        method: POST
+        body:
+          mimeType: application/json
+          text: '{ "productName": "Mishi Kobe Niku", "unitPrice": 97.00 }'
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/suppliers/99
+        name: One Product "404"
+        meta:
+          id: req_d77e796cf8874a4e9e76b7457cbd6fbe
+          created: 1797354240500
+          modified: 1797366373779
+          isPrivate: false
+          description: ""
+          sortKey: -1797354219651
+        method: GET
+        body:
+          mimeType: application/json
+          text: '{ "productName": "Mishi Kobe Niku", "unitPrice": 97.00 }'
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_47f112db4e15b397dea2c8e36fc714e744c2a9c6
+    created: 1797347665325
+    modified: 1797347665325
+environments:
+  name: Base Environment
+  meta:
+    id: env_47f112db4e15b397dea2c8e36fc714e744c2a9c6
+    created: 1797347665319
+    modified: 1797347665319
+    isPrivate: false
