@@ -1,4 +1,4 @@
-package model;
+package com.pluralsight.northwindapi.model;
 
 import java.math.BigDecimal;
 
