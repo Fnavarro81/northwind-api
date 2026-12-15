@@ -1,38 +1,39 @@
 package com.pluralsight.northwindapi.controller;
 
 import com.pluralsight.northwindapi.model.Product;
+import com.pluralsight.northwindapi.repository.ProductRepository;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/products")
 
 public class ProductController {
     private List<Product> products = new ArrayList<>();
+    private final ProductRepository productRepository;
 
-    public ProductController() {
-        products.add(new Product(1, "Chai", new BigDecimal("18.00")));
-        products.add(new Product(2, "Chang", new BigDecimal("19.00")));
-        products.add(new Product(3, "Aniseed Syrup", new BigDecimal("10.00")));
-        products.add(new Product(4, "Chef Anton's Cajun Seasoning", new BigDecimal("22.00")));
+    public ProductController(ProductRepository productRepository) {
+        this.productRepository = productRepository;
     }
+
 
     @GetMapping
     public List<Product> getAllProducts() {
-        return products;
+        return productRepository.findAll();
     }
 
     @GetMapping("/{id}")
-    public Product getProductById(@PathVariable int id) {
-        for (Product product : products) {
-            if (product.getProductId() == id) {
-                return product;
-            }
+    public ResponseEntity<Product> getProductById(@PathVariable Integer id){
+        Optional<Product> product = productRepository.findById(id);
+        if (product.isPresent()){
+            return ResponseEntity.ok(product.get());
         }
-        return null;
+        return ResponseEntity.notFound().build();
     }
 
     @PostMapping
