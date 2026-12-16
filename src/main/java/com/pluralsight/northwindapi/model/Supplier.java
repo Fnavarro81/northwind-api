@@ -19,7 +19,7 @@ public class Supplier {
     @Column(name = "Country")
     private String country;
     @Column(name = "Phone")
-    private Integer phoneNumber;
+    private String phoneNumber;
 
     public Supplier() {
     }
@@ -64,12 +64,11 @@ public class Supplier {
         this.country = country;
     }
 
-    public Integer getPhoneNumber() {
+    public String getPhoneNumber() {
         return phoneNumber;
     }
 
-    public void setPhoneNumber(Integer phoneNumber) {
+    public void setPhoneNumber(String phoneNumber) {
         this.phoneNumber = phoneNumber;
     }
-
 }

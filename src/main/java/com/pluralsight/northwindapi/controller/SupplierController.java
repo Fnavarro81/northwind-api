@@ -1,34 +1,31 @@
 package com.pluralsight.northwindapi.controller;
 
-import com.pluralsight.northwindapi.model.Product;
 import com.pluralsight.northwindapi.model.Supplier;
-import com.pluralsight.northwindapi.repository.SupplierRepository;
+import com.pluralsight.northwindapi.service.SupplierService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
-import java.awt.*;
-import java.util.ArrayList;
 import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/suppliers")
 
 public class SupplierController {
-    private final SupplierRepository supplierRepository;
+    private final SupplierService supplierService;
 
-    public SupplierController(SupplierRepository supplierRepository) {
-        this.supplierRepository = supplierRepository;
+    public SupplierController(SupplierService supplierService) {
+        this.supplierService = supplierService;
     }
 
     @GetMapping
     public List<Supplier> getAllSuppliers() {
-        return supplierRepository.findAll();
+        return supplierService.getAllSupplies();
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<Supplier> getSupplierById(@PathVariable Integer id) {
-        Optional<Supplier> supplier = supplierRepository.findById(id);
+        Optional<Supplier> supplier = supplierService.getSupplierById(id);
         if (supplier.isPresent()) {
             return ResponseEntity.ok(supplier.get());
         }
