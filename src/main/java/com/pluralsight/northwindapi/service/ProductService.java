@@ -24,4 +24,29 @@ public class ProductService {
     public Optional<Product> getProductById(@PathVariable Integer id) {
         return productRepository.findById(id);
     }
+
+    public Product addProduct(Product product) {
+        return productRepository.save(product);
+    }
+
+    public boolean productExists(int id) {
+        return productRepository.existsById(id);
+    }
+
+    public Product updateProduct(int id, Product product) {
+        product.setProductId(id);
+        return productRepository.save(product);
+    }
+
+    public void deleteProduct(int id) {
+        productRepository.deleteById(id);
+    }
+
+    public List<Product> searchByName(String name) {
+        return productRepository.findByProductNameContainingIgnoreCase(name);
+    }
+
+    public List<Product> getProductsByCategory(int categoryId) {
+        return productRepository.findByCategoryId(categoryId);
+    }
 }
