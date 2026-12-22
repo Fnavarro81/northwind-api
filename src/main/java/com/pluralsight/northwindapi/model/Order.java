@@ -1,14 +1,16 @@
 package com.pluralsight.northwindapi.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+@Entity
 @Table(name = "orders")
 
 public class Order {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "OrderID")
     private Integer orderId;
     @Column(name = "CustomerID")
@@ -37,6 +39,10 @@ public class Order {
     private String shipPostalCode;
     @Column(name = "ShipCountry")
     private String shipCountry;
+
+    public Order() {
+
+    }
 
     public Order(Integer orderId, String customerId, Integer employeeId, Integer shipVia, LocalDate orderDate, LocalDate requiredDate, LocalDate shippedDate, BigDecimal freight, String shipName, String shipAddress, String shipCity, String shipRegion, String shipPostalCode, String shipCountry) {
         this.orderId = orderId;
